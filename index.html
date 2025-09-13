@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marjoha Restaurant Menu</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            color: #fff;
+            min-height: 100vh;
+        }
+        
+        .menu-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(45deg, #d4af37, #ffd700, #d4af37);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+        
+        .header h1 {
+            font-size: 3.5rem;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            color: #333;
+            font-style: italic;
+        }
+        
+        .menu-section {
+            margin-bottom: 50px;
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            color: #d4af37;
+            text-align: center;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, #d4af37, #ffd700);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .menu-item {
+            background: rgba(255,255,255,0.03);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #d4af37;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .menu-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(212, 175, 55, 0.1), rgba(255, 215, 0, 0.1));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .menu-item:hover::before {
+            opacity: 1;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.2);
+        }
+        
+        .item-name {
+            font-size: 1.3rem;
+            color: #ffd700;
+            font-weight: bold;
+            margin-bottom: 8px;
+            text-transform: capitalize;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .item-description {
+            font-size: 0.95rem;
+            color: #ccc;
+            line-height: 1.5;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .item-price {
+            font-size: 1.1rem;
+            color: #d4af37;
+            font-weight: bold;
+            margin-top: 10px;
+            text-align: right;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .special-note {
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+            font-style: italic;
+            text-align: center;
+            color: #ffd700;
+        }
+        
+        .decoration {
+            text-align: center;
+            margin: 40px 0;
+            font-size: 2rem;
+            color: #d4af37;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="menu-container">
+        <div class="header">
+            <h1>MARJOHA</h1>
+            <p>Fine Mediterranean Cuisine</p>
+        </div>
+
+        <div class="menu-section">
+            <h2 class="section-title">Appetizers</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="item-name">Grilled Halloumi</div>
+                    <div class="item-description">Based on baby rocca with cherry tomato, mint, cucumber and cocktail sauce</div>
+                    <div class="item-price">$110</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Mixed Wings</div>
+                    <div class="item-description">9pcs wings with honey mustard, buffalo sauce, and BBQ sauce. Served with sesame on bed of chips</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Sambousik Marjoha</div>
+                    <div class="item-description">6pcs sambousik based on iceberg, pomegranates and sakoura</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Nachos</div>
+                    <div class="item-description">Corn bread dried, mix cheese, mix spices, jalapeños, mix salsa, guacamole and sour sauce</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Mexican Salsa</div>
+                    <div class="item-description">Pasta sauce, tomato fresh, onion purple, green pepper, coriander, sriracha and salsa</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Mozzarella Sticks & Jalapeños</div>
+                    <div class="item-description">6pcs mozzarella sticks and 6pcs cheddar jalapeños with cocktail sauce</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Fried Kebbe</div>
+                    <div class="item-description">4pcs kebbe based on iceberg, pomegranate molasses and pomegranate seeds</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Rkakat</div>
+                    <div class="item-description">6pcs rkakat based on iceberg</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="decoration">❦ ❦ ❦</div>
+
+        <div class="menu-section">
+            <h2 class="section-title">Salads</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="item-name">Caesar Salad</div>
+                    <div class="item-description">Baby gem, crouton, grilled chicken breast, parmesan, truffle, sliced mushroom and caesar sauce</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Truffle Goat Cheese</div>
+                    <div class="item-description">Special mix green, goat cheese truffle, grilled mushroom topped with 5pcs filled goat cheese mushroom, walnut, dried fig, dried blueberries, micro greens, truffled balsamic and sundried tomato</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Tabbouli</div>
+                    <div class="item-description">Parslet, fine tomato, white onion, lemon zest, salt, tomato flwer, lettuce romain and lemon oil</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Kale Mix Green</div>
+                    <div class="item-description">Kale, mesclun and baby rocca</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Berries and Quinoa</div>
+                    <div class="item-description">Mix greens, 3 colors of quinoa (black, blue, raspberry), strawberry with fetta cubes, walnut and mix berries dressing</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Tasty Rocula</div>
+                    <div class="item-description">Rocula mix, fresh mushroom, cherry tomato, parmesan, strawberry with balsamic dressing and walnut</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="decoration">❦ ❦ ❦</div>
+
+        <div class="menu-section">
+            <h2 class="section-title">Pasta</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="item-name">Pomodoro</div>
+                    <div class="item-description">Penne, tomato sauce, parmesan cheese garnished with fresh basil and black pepper</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Pink Shrimp Pasta</div>
+                    <div class="item-description">Linguine, shrimp, cheery tomato, garlic, chili, tomato sauce, fresh cream, parsely, salt, pepperan and basil for decoration</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Truffle Pasta</div>
+                    <div class="item-description">Linguini, fresh cream, mushroom, fresh truffle paste, parmesan, truffle oil, salt and pepper</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Al Salmone</div>
+                    <div class="item-description">Linguine, fresh salmon cubes, fresh cream, garlic, cherry tomato, smoked salmon, black pepper, salt garnished with basil</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Alfredo</div>
+                    <div class="item-description">Tagliatelle, fresh mushroom, fresh cream, grilled chick, parmesan, salt, pepper and basil for garnesh</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Margaritta</div>
+                    <div class="item-description">Tomato sauce, parmesan cheese, mozzarella cheese</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Verde</div>
+                    <div class="item-description">Tomato sauce, mozzarella, zuchini, grilled eggplant, grilled mushroom, green pepper topped with oregano</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Shrimp</div>
+                    <div class="item-description">Fresh cream, pesto sauce, mozzarella, onion, capers, wild rocca, parmesane</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Buffalo</div>
+                    <div class="item-description">Tomato sauce, buffalo cheese, cherry tomato, oregano, salt and fresh basil for garnish</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Quatro Staggione</div>
+                    <div class="item-description">Tomato saulla, mushroom, olives, smoked turkey, artichokes</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Smoked Salmon</div>
+                    <div class="item-description">Mozzarella, tomato sauce, wild rocca, smoked salmon, capers, lemon filet</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Quatro Formaggi</div>
+                    <div class="item-description">Tomato sauce, mozzarella, goat cheese, gorgonzola, parmesa</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Pepperoni</div>
+                    <div class="item-description">Tomato sauce, mozzarella, pepperoni, parmesan</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Truffle</div>
+                    <div class="item-description">Fresh cream, truffle paste, mozzarella, mushroom, wild rocca, parmesan, trufle oil</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="decoration">❦ ❦ ❦</div>
+
+        <div class="menu-section">
+            <h2 class="section-title">Sandwiches</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="item-name">Cheese Turkey</div>
+                    <div class="item-description">Ciabatta, smoked turkey, emmental, mozzarella, mayo, musterd, lettuce, cornione, tomato slices and french fries</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Halloumi Pesto</div>
+                    <div class="item-description">Ciabatta, grilled halloumi, wild rocca, sundried tomato, pesto sauce, avocado, french fries</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Chicken Pesto</div>
+                    <div class="item-description">Ciabatta, grilled chicken, mayo, pesto, lettuce, cornione, sundried tomato, mozzarella, fries</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Philly Steak</div>
+                    <div class="item-description">Ciabatta, beef slices, red onion, mushroom, green pepper, worechester, steak sauce, mozarella, emmental and fries</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Club Sandwich</div>
+                    <div class="item-description">3pcs pain du mie, mayo, iceberg, tomayo slice, cornione, egg grilled, chicken grilled, mozarella slices, emmental, turkey and french fries</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="decoration">❦ ❦ ❦</div>
+
+        <div class="menu-section">
+            <h2 class="section-title">Burgers</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="item-name">Truffle Burger</div>
+                    <div class="item-description">Beef patty, mushroom, wild rocca, truffle mayo, cornione, emmental cheese and fresh fries</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Mushroom Burger</div>
+                    <div class="item-description">Beef patty, mayo, wild rocca, mushroom sauteed, emmental, mozzarella, cornione with creamy truffle dip</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="decoration">❦ ❦ ❦</div>
+
+        <div class="menu-section">
+            <h2 class="section-title">Main Courses</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="item-name">Marjoha Smoked Salmon</div>
+                    <div class="item-description">Kale, smoked salmon, edamame, orange fillet, crispy beetroot, grilled asparagus, parsely, avocado, musterd</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Tabboulet Marjoha</div>
+                    <div class="item-description">Chicken skewer, beef skewer</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Fatoch</div>
+                    <div class="item-description">Bakleh, mint leaves, parsely, green onion, cucumber, tomato, fried bread, green pepper</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Medeteranean Halloum</div>
+                    <div class="item-description">Mix green, halloumi grilled, watermelon, mint leaves, walnut, cucumber, cherry tomato, lemon mustard or honey mustard</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Mix Green</div>
+                    <div class="item-description">Mesclun, baby rocca, iceberg, mix lolorosso</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Summer Fusion</div>
+                    <div class="item-description">Mix green, shrimp sauteed, mango, cheery tomato, apple, parsely, grilled aspargus, orange mustard, orange fillet</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Steak Frite</div>
+                    <div class="item-description">Beef fillet, french fries, mushroom, cream fresh, butter, french thyme</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Flat Steak</div>
+                    <div class="item-description">Thin beef fillet, french fries, cream fresh, mushroom and side salad</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Salmon Fillet</div>
+                    <div class="item-description">Salmon fillet, spinach sautee, baby potato grilled, orange teriyaki sauc and french thyme</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Chicken Steak</div>
+                    <div class="item-description">Chicken breast, mashed potato, sautee vegetables, fresh cream, mushroom, orange juice salt and black pepper</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Grilled Fish</div>
+                    <div class="item-description">Ajaj, fries, tartar, lemon</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Fish and Chips</div>
+                    <div class="item-description">Hammour fillet, french fries, lemon, tartar sauce</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Fusion Steak</div>
+                    <div class="item-description">3pcs fillet slice, mushroom, fresh cream, hoisin sauce, steamed rice and side salad</div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Sizzling</div>
+                    <div class="item-description">Chicken strips or shrimp or beef slices with red onion, pepper, fresh mushroom, guacamole and sour cream</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="special-note">
+            <strong>Note:</strong> All sandwiches come with side salad (iceberg, mesclun and lemon musterd sauce)
+        </div>
+
+        <div class="decoration">❦ ❦ ❦</div>
+
+        <div style="text-align: center; margin-top: 50px; color: #d4af37; font-style: italic;">
+            <p>Thank you for dining with us at Marjoha</p>
+            <p style="margin-top: 10px; font-size: 0.9rem;">Fine Mediterranean Cuisine</p>
+        </div>
+    </div>
+</body>
+</html>
